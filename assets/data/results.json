@@ -1,0 +1,135 @@
+{
+  "provisional": false,
+  "note": "Final benchmark results matching the Sky-to-Street manuscript (Tables 8-15 and Tables S4-S14).",
+  "reference": {
+    "summary": "0.1-0.2 m near RTK fixes or aerial constraints (0.3-0.5° attitude), widening to a few decimetres in unconstrained canopy corridors; independently checked against 86 GCPs and an 8.7M-point campus TLS survey",
+    "items": [
+      { "v": "7.1-13.2 cm", "k": "horizontal RMSE predicting withheld 30 s RTK-fixed blocks (REF-indep)" },
+      { "v": "5.2-8.5 cm", "k": "vertical RMSE of the same hold-out test" },
+      { "v": "0.3-0.5°", "k": "attitude accuracy (pitch/heading ~0.3°, roll ~0.5°)" },
+      { "v": "~10 cm", "k": "median Seq04 direct TLS point-to-plane accuracy for both REF-full and REF-indep" }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "tab": "Task 1",
+      "title": "LiDAR-to-aerial-map localization and tracking",
+      "metric": "Relocalization: recall (%) within 0.5 m / 2° and 1 m / 5° across 379 queries of Seq00-05 (M0 evaluated against REF-indep, others against REF-full; Table 8). At 2560 px, GICP 1 m/5° recall rises to 73.9% (M0+) and 51.7% (M1+) (Table 9). Tracking without GNSS (1890 keyframes, 7.5 km; Table 11): share within 1 m / median error (m) / resets per km.",
+      "columns": ["M0", "M1", "M2", "M2g"],
+      "colnotes": ["Dec 2024", "Nov 2021 (~3 yr)", "Jun 2021 (~3.5 yr)", "Jun 2021, 16 cm"],
+      "groups": [
+        { "label": "Local prior (2 m, 10°): recall at 0.5 m / 1 m (%)", "rows": [
+          ["Prior only", "0 / 12", "0 / 12", "0 / 12", "0 / 12"],
+          ["Point-to-plane ICP", "23 / 44", "13 / 27", "22 / 33", "12 / 22"],
+          ["GICP", "29 / 51", "17 / 27", "24 / 31", "12 / 18"],
+          ["NDT", "34 / 55", "19 / 34", "21 / 31", "13 / 23"],
+          ["GICP with IMU gravity", "37 / 57", "24 / 33", "28 / 36", "18 / 24"],
+          ["Multi-hypothesis GICP", "35 / 59", "23 / 38", "--", "--"]
+        ] },
+        { "label": "Coarse prior (20 m, no orientation): recall at 0.5 m / 1 m (%)", "rows": [
+          ["FPFH + RANSAC; FGR", "0 / 0", "0 / 0", "0 / 0", "0 / 0"],
+          ["GeoTransformer (KITTI)", "0 / 0", "0 / 0", "0 / 0", "0 / 0"],
+          ["GeoTransformer (fine-tuned) + ICP", "10 / 16", "4 / 8", "7 / 10", "3 / 6"],
+          ["CrossLoc3D + GICP", "9 / 13", "5 / 8", "7 / 8", "3 / 4"],
+          ["Exhaustive 4-DoF search + GICP", "30 / 51", "14 / 25", "25 / 31", "12 / 16"]
+        ] },
+        { "label": "GNSS-denied tracking (7.5 km): within 1 m / median / resets per km", "rows": [
+          ["Open-loop odometry (no map)", { "span": 4, "v": "25.4% / 3.82 m / 0.8 resets/km" }],
+          ["Map-free SLAM (no map)", { "span": 4, "v": "26.6% / 3.50 m / --" }],
+          ["Map-aided fixed-lag (1280 px)", "68.3% / 0.44 m / 0.3", "59.9% / 0.56 m / 0.4", "54.5% / 0.69 m / 0.5", "35.7% / 2.75 m / 1.1"],
+          ["Map-aided fixed-lag (2560 px M0+ / M1+)", "78.7% / 0.30 m / 0.1", "76.8% / 0.30 m / 0.3", "--", "--"]
+        ] }
+      ],
+      "best": "GICP with IMU gravity",
+      "finding": {
+        "title": "Cross-season ground LiDAR restores localization along driven streets",
+        "text": "Rebuilding the March 2024 LiDAR cloud solely from its own odometry registered to aged M1 (zero Seq00-05 data) lifts GICP 1 m/5° recall on the 93 covered Seq00-05 queries from 36.6% to 83.9%, surpassing fresh M0 (65.6%). Globally across all 379 queries, this single-pass update raises M1 recall from 26.9% to 44.9%.",
+        "bars": [["M1 · Nov 2021", 36.6], ["M0 · Dec 2024", 65.6], ["M1 + March 2024 LiDAR", 83.9]],
+        "lead": 2
+      }
+    },
+    {
+      "id": "t2",
+      "tab": "Task 2",
+      "title": "Camera-to-aerial-model 6-DoF localization",
+      "metric": "Recall (%) within 1 m / 10° (and 5 m / 10° for M0 and M1) across all 379 queries from the local prior (Table 12). High-res. mesh uses 2560 px M0+ and M1+. On the 339 held-out queries, causal 3-frame (29.2%, Holm p = 0.011) and centered 5-frame (28.9%, Holm p = 0.028) M0+ mesh submaps achieve the first significant gains over the 22.4% prior across all 37 tests (Table S10).",
+      "columns": ["M0 (1 m / 5 m)", "M1 (1 m / 5 m)", "M2 (1 m)", "M2g (1 m)"],
+      "colnotes": ["Dec 2024", "Nov 2021", "Jun 2021", "Jun 2021, 16 cm"],
+      "groups": [
+        { "label": "Pose prior", "rows": [
+          ["Prior only", "21.4 / 100.0", "21.4 / 100.0", "21.4", "21.4"]
+        ] },
+        { "label": "Aerial images, AP3P", "rows": [
+          ["SuperPoint+LightGlue", "0.0 / 1.3", "0.0 / 0.3", "0.0", "0.0"],
+          ["LoFTR", "0.0 / 0.8", "0.0 / 0.0", "0.0", "0.0"],
+          ["RoMa", "2.9 / 12.9", "1.8 / 7.1", "0.8", "0.3"],
+          ["RoMa, high-res. depth", "5.0 / 20.3", "1.1 / 7.4", "--", "--"],
+          ["MASt3R, fine-tuned", "1.1 / 10.3", "1.1 / 6.1", "1.3", "1.3"],
+          ["MASt3R, original", "0.3 / 2.1", "0.0 / 0.8", "0.0", "0.3"],
+          ["VGGT", "0.3 / 3.4", "0.0 / 2.1", "0.3", "0.3"]
+        ] },
+        { "label": "Rendered views, AP3P", "rows": [
+          ["3DGS, MASt3R", "0.3 / 2.6", "0.3 / 2.1", "--", "--"],
+          ["Mesh, RoMa", "0.8 / 5.5", "0.0 / 3.4", "1.3", "0.5"],
+          ["Mesh, MASt3R", "3.2 / 15.6", "1.8 / 11.6", "4.5", "2.4"],
+          ["High-res. mesh, MASt3R", "7.4 / 20.6", "2.6 / 15.6", "--", "--"]
+        ] },
+        { "label": "Prior-regularized refinement, Eq. (2)", "rows": [
+          ["RoMa", "20.6 / 97.6", "23.5 / 98.4", "21.1", "22.4"],
+          ["MASt3R", "23.0 / 99.7", "20.8 / 98.9", "21.6", "23.0"],
+          ["3DGS, MASt3R", "21.4 / 100.0", "21.4 / 100.0", "--", "--"],
+          ["Mesh, MASt3R", "21.4 / 100.0", "21.4 / 100.0", "22.7", "21.9"],
+          ["High-res. mesh, MASt3R (1-F)", "25.9 / 100.0", "23.5 / 99.5", "--", "--"],
+          ["High-res. mesh, MASt3R (3-F causal)", "29.3 / 99.2", "24.0 / 99.2", "--", "--"],
+          ["High-res. mesh, MASt3R (5-F centered)", "28.8 / 99.2", "26.1 / 99.2", "--", "--"]
+        ] }
+      ],
+      "best": "High-res. mesh, MASt3R (3-F causal)"
+    },
+    {
+      "id": "t3",
+      "tab": "Task 3",
+      "title": "Aerial-ground image matching",
+      "metric": "Each ground query paired with up to three upright aerial crops (1137 pairs in M0/M1, 920 in M2; Table 13 & Table S11). Correct: mean matches/pair within 1° of reference ray (precision %). AUC (%): relative pose error at 5° / 10° / 20° (10-seed 5-pt RANSAC). Rotation accuracy is the decisive diagnostic because overhead crops align the baseline with the crop optical axis.",
+      "columns": ["M0 · correct", "M0 · AUC", "M1 · correct", "M1 · AUC", "M2 · correct", "M2 · AUC"],
+      "colnotes": ["1137 pairs", "5 / 10 / 20°", "1137 pairs", "5 / 10 / 20°", "920 pairs", "5 / 10 / 20°"],
+      "groups": [
+        { "label": "", "rows": [
+          ["SuperPoint+LightGlue", "2.0 (10.1%)", "0.2 / 0.4 / 0.9", "0.8 (4.2%)", "0.1 / 0.2 / 0.5", "0.1 (0.7%)", "0.0 / 0.0 / 0.0"],
+          ["LoFTR", "0.3 (2.4%)", "0.0 / 0.1 / 0.2", "0.0 (0.4%)", "0.0 / 0.0 / 0.1", "0.0 (0.2%)", "0.0 / 0.0 / 0.0"],
+          ["RoMa", "162 (6.2%)", "2.7 / 5.1 / 8.5", "86 (4.4%)", "0.8 / 1.7 / 3.2", "74 (4.3%)", "0.7 / 1.2 / 1.8"],
+          ["MASt3R, fine-tuned", "25 (20.3%)", "1.0 / 2.9 / 6.1", "15 (16.4%)", "0.5 / 1.5 / 3.3", "10 (16.8%)", "0.5 / 1.1 / 2.2"],
+          ["MASt3R, original", "8.4 (6.8%)", "0.2 / 0.6 / 1.5", "3.2 (3.2%)", "0.1 / 0.2 / 0.5", "1.2 (1.6%)", "0.1 / 0.1 / 0.2"],
+          ["VGGT", "19 (1.0%)", "0.6 / 2.6 / 9.3", "9.8 (0.5%)", "0.2 / 0.8 / 3.5", "6.7 (0.4%)", "0.1 / 0.5 / 2.1"]
+        ] }
+      ],
+      "best": "RoMa"
+    },
+    {
+      "id": "t4",
+      "tab": "Task 4",
+      "title": "Aerial-ground map completion and updating",
+      "metric": "Completeness (%): share of test-run LiDAR points (Seq03, within 40 m of 140 frames in a 150 m × 150 m window, placed by REF-indep) within 0.3, 0.5, and 1 m of a 10 cm map, plus 0.5 m subsets and nine >=90% route-overlap windows (Table 14). *Within M2 footprint. On deduplicated 0.25 m corridor voxels across 17 windows (Table 15), dynamic-ground filtering + 4-ray carving or log-odds (L0 = 1.2) cuts total contradiction from 1.96% (naive union) to 0.67% while cutting TLS static aerial false removal >6x relative to 1-ray carving (3.6% vs. 24.0%).",
+      "columns": ["0.3 m", "0.5 m", "1 m", "Buildings", "Canopy", "0.3-8 m", "9 windows"],
+      "colnotes": ["", "", "", "within 0.5 m", "within 0.5 m", "within 0.5 m", "within 0.5 m"],
+      "groups": [
+        { "label": "Single source", "rows": [
+          ["M0 · Dec 2024", "46", "59", "74", "74", "46", "57", "54"],
+          ["M1 · Nov 2021", "34", "46", "58", "64", "29", "43", "36"],
+          ["M2 · Jun 2021", "37", "46", "59", "63", "31", "42", "30*"],
+          ["M0+ (2560 px)", "--", "64", "--", "--", "--", "--", "64"],
+          ["M1+ (2560 px)", "--", "49", "--", "--", "--", "--", "43"],
+          ["Ground LiDAR (other runs)", "85", "90", "96", "91", "90", "88", "92"]
+        ] },
+        { "label": "Aerial map merged with ground LiDAR", "rows": [
+          ["M0 + ground", "91", "95", "99", "97", "94", "94", "96"],
+          ["M1 + ground", "90", "94", "98", "97", "92", "92", "94"],
+          ["M2 + ground", "89", "93", "98", "96", "91", "92", "94"]
+        ] }
+      ],
+      "best": "",
+      "multiwindow": { "windows": 9, "note": "each run in turn as the test run across nine >=90% route-overlap windows", "within_0_5m": { "M0": 54, "M1": 36, "Ground": 92, "M0 + ground": 96, "M1 + ground": 94 } }
+    }
+  ]
+}

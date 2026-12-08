@@ -1,0 +1,28 @@
+{
+  "sequences": [
+    { "id": "Seq00", "date": "2024-11-24", "duration_min": 11.0, "length_m": 720,  "speed": 1.09, "rtk": null, "sensors": "LiDAR · camera · IMU · GNSS", "note": "no INS recorded" },
+    { "id": "Seq01", "date": "2024-11-26", "duration_min": 23.1, "length_m": 1570, "speed": 1.13, "rtk": 58,   "sensors": "LiDAR · camera · IMU · GNSS/INS", "note": "INS logged at 1 Hz" },
+    { "id": "Seq02", "date": "2024-11-27", "duration_min": 24.5, "length_m": 1558, "speed": 1.06, "rtk": 26,   "sensors": "LiDAR · camera · IMU · GNSS/INS", "note": "" },
+    { "id": "Seq03", "date": "2024-11-27", "duration_min": 15.3, "length_m": 962,  "speed": 1.05, "rtk": 65,   "sensors": "LiDAR · camera · IMU · GNSS/INS", "note": "Task 4 primary test run" },
+    { "id": "Seq04", "date": "2024-12-02", "duration_min": 27.4, "length_m": 1367, "speed": 0.83, "rtk": 29,   "sensors": "LiDAR · camera · IMU · GNSS/INS", "note": "" },
+    { "id": "Seq05", "date": "2024-12-02", "duration_min": 25.9, "length_m": 1295, "speed": 0.83, "rtk": 58,   "sensors": "LiDAR · camera · IMU · GNSS/INS", "note": "" },
+    { "id": "Seq06", "date": "2024-03-20", "duration_min": 7.2,  "length_m": 452,  "speed": 1.04, "rtk": null, "sensors": "LiDAR · IMU · 1-Hz GNSS", "note": "LiDAR-only run" },
+    { "id": "Seq07", "date": "2024-03-20", "duration_min": 11.0, "length_m": 765,  "speed": 1.16, "rtk": null, "sensors": "LiDAR · IMU · 1-Hz GNSS", "note": "LiDAR-only run" }
+  ],
+  "epochs": [
+    { "id": "2021-04",    "label": "Apr 2021", "map": "",   "flights": "Apr 22, 25",   "season": "spring",       "height": "120 / 40",  "gsd": "1.5 / 0.5", "images": "395 / 254",   "coverage": 70 },
+    { "id": "2021-06_M2", "label": "Jun 2021", "map": "M2", "flights": "Jun 5-12",     "season": "summer",       "height": "100",       "gsd": "1.3",       "images": "5060",        "coverage": 88 },
+    { "id": "2021-08",    "label": "Aug 2021", "map": "",   "flights": "Aug 4",        "season": "summer",       "height": "100",       "gsd": "1.3",       "images": "1488",        "coverage": 51 },
+    { "id": "2021-11_M1", "label": "Nov 2021", "map": "M1", "flights": "Nov 10, 11",   "season": "late autumn",  "height": "200",       "gsd": "2.5",       "images": "524ⁿ / 2203", "coverage": 100 },
+    { "id": "2024-12_M0", "label": "Dec 2024", "map": "M0", "flights": "Dec 15, 23",   "season": "early winter", "height": "100 / 200", "gsd": "1.3 / 2.5", "images": "164ⁿ / 2043", "coverage": 100 }
+  ],
+  "release": {
+    "total": "≈ 404 GB (from 7.1 GB core)",
+    "parts": [
+      { "name": "Tier 1 · Core benchmark", "size": "7.1 GB", "desc": "Four primary 10 cm maps (M0, M1, M2, M2g), all benchmark queries and priors, dual reference trajectories (REF-full and REF-indep), calibration files, scene-change grids, and evaluation scripts.", "items": [] },
+      { "name": "Tier 2 · Processed archive", "size": "+120 GB", "desc": "Raw 10 Hz LiDAR scans, 200 Hz IMU and GNSS/INS logs, calibrated FAST-LIO2 odometry, oriented COLMAP models, MVS depth maps, Apr/Aug 2021 clouds, and 2560 px high-resolution M0+ / M1+ clouds and textured meshes.", "items": [] },
+      { "name": "Tier 3 · Raw ground imagery", "size": "+90 GB", "desc": "All 78,754 anonymized 10 Hz ground camera frames (2592 × 1944 px; faces and license plates irreversibly blurred with post-blur verification).", "items": [] },
+      { "name": "Tier 4 · Raw UAV imagery", "size": "+187 GB", "desc": "All 12,131 metadata-stripped 45-MP Zenmuse P1 UAV images across five epochs (EXIF/XMP/MakerNote geolocation stripped; sub-200 m imagery anonymized).", "items": [] }
+    ]
+  }
+}
