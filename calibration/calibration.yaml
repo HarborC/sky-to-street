@@ -1,0 +1,25 @@
+# Sky-to-Street ground platform calibration (release 1). Frames: body = IMU built into the Livox Horizon LiDAR
+# (x forward, y left, z up); all reference poses are poses of the body frame. T_a_b maps coordinates from frame b to frame a.
+frames:
+  world: S2S frame of the release (metric, z up along gravity, origin and horizontal axes arbitrary; not tied to a geodetic position)
+  s2s_geodetic_origin: {lat_deg: 0.0, lon_deg: 0.0, h_m: 0.0}   # lat/lon/heights of the GNSS/INS files and geotags.csv = S2S coordinates taken as east-north-up coordinates at this point (WGS84); not real positions
+time:
+  clock: Unix time (UTC) in ns for sensor files, s for trajectories; LiDAR and camera are triggered by the GNSS PPS
+  ins_clock_offset_s: 0.04   # the INS time stamps lag the LiDAR/IMU time stamps by about 0.04 s (estimated from velocities)
+lidar:
+  model: Livox Horizon (81.7 x 25.1 deg FoV, 10 Hz)
+  T_body_lidar: [[0.999889181, 0.000190190, -0.014885894, 0.055120000], [0.000000000, 0.999918390, 0.012775463, 0.022260000], [0.014887109, -0.012774047, 0.999807580, -0.029700000], [0.000000000, 0.000000000, 0.000000000, 1.000000000]]
+  note: translation as specified by Livox; rotation estimated by hand-eye calibration against the gyroscope (roll -0.73 deg,
+        pitch -0.85 deg, yaw 0); the specified identity rotation tilts the points by about 1.1 deg.
+        In March 2024 (Seq06-07) the sensor was mounted 0.24 m higher on the robot (does not affect T_body_lidar).
+imu:
+  model: Bosch BMI088 inside the LiDAR, about 200 Hz; gyroscope in rad/s, accelerometer in m/s^2 (recorded in g, x 9.81)
+camera:
+  model: Hikvision MV-CE050-30UC, rolling shutter, 2592 x 1944, 10 Hz
+  intrinsics: {model: OPENCV (radial-tangential), fx: 3615.70518, fy: 3607.18956, cx: 1254.6475, cy: 961.142696, k1: -0.17315832, k2: 0.07853894, p1: 0.0003014, p2: 0.00187387}
+  T_body_camera: [[-0.002001684, -0.000924113, 0.999996872, 0.298815000], [-0.999965790, -0.008111122, -0.002009359, 0.149976000], [0.008113000, -0.999966000, -0.000908000, -0.133488000], [0.000000000, 0.000000000, 0.000000000, 1.000000000]]
+  note: camera frame x right, y down, z forward; yaw corrected by +0.6 deg after the target-less calibration (aerial-ground matches)
+ins:
+  model: Bynav X1-6H dual-antenna GNSS/INS (network RTK), INSPVAXA at 10 Hz (Seq01: 1 Hz; Seq00 and Seq06-07: no INS)
+  lever_arm_body_m: [-0.7747, 0.0301, -0.5938]   # body origin -> INS output point, in the body frame (effective value)
+  R_body_vehicle: [[-0.019899195, 0.999779762, -0.006666985], [-0.999798139, -0.019917187, -0.002643249], [-0.002775454, 0.006613040, 0.999974282]]   # INS vehicle frame (x right, y forward, z up) to body frame, one rotation for all sequences

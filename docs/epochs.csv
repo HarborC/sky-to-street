@@ -1,0 +1,6 @@
+epoch,map,flights,season,flight_height_m,gsd_cm,images,oriented_images,depth_maps,dense_tiles,coverage_percent,rotation_to_M0_deg,tie_point_rmse_h_v_m,rtk_holdout_h_rmse_m,note
+2021-04,,2021-04-22; 2021-04-25,spring,120 / 40,1.5 / 0.5,649,649,0,0,70,0.0112,0.096/0.074,0.032,
+2021-06_M2,"M2 (M2g: dense_gsd16, depth_gsd16)",2021-06-05; 2021-06-11; 2021-06-12,summer,100,1.3,5062,5060,4634 (+4634),80 (+85),88,0.0252,0.114/0.074,0.034,2 images not oriented
+2021-08,,2021-08-04,summer,100,1.3,1488,1488,0,0,51,0.0072,0.111/0.084,0.032,
+2021-11_M1,M1,2021-11-10 (nadir); 2021-11-11,late autumn,200,2.5,2727,2727,2376,155,100,0.0023,0.110/0.090,0.065,
+2024-12_M0,M0,2024-12-15 (nadir); 2024-12-23,early winter,100 / 200,1.3 / 2.5,2207,2207,1925,207,100,0.0000,,0.044,folder 2024_12_23 also holds 11 test images of 2024-12-20
