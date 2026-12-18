@@ -18,14 +18,12 @@ This document describes the data release: its layout, file formats, conventions,
 Project page: https://harborc.github.io/sky-to-street/. Data access: see the
 [repository README](../README.md#data-access-and-release-tiers).
 
-License: data [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), code MIT (see the repository [`LICENSE`](../LICENSE)).
-
 ## Contents
 
 ```
 Sky-to-Street/
   README.md               this file
-  LICENSE                 data CC BY 4.0, code MIT
+  LICENSE                 terms of use
   CITATION.bib            how to cite the dataset
   sequences.csv           overview of the ground sequences
   epochs.csv              overview of the aerial epochs
@@ -249,14 +247,3 @@ of the paper, the tools reproduce the published overall numbers.
 ## Citation
 
 If you use Sky-to-Street, please cite the paper (see the [repository README](../README.md#citation)).
-
-## License
-
-The data and documentation of Sky-to-Street are licensed under the
-[Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-You may share and adapt it for any purpose, including commercial use, provided that you:
-* give appropriate credit (cite the paper);
-* link to the license;
-* indicate if changes were made.
-
-The code in `tools/` and `benchmark/tools/` is licensed under the MIT License (repository [`LICENSE`](../LICENSE)).

@@ -2,8 +2,6 @@
 
 [![Project Page](https://img.shields.io/badge/Project_Page-Live-a63d22)](https://harborc.github.io/sky-to-street/)
 [![Paper](https://img.shields.io/badge/Paper-Under_Review-1c7ed6)](https://harborc.github.io/sky-to-street/#citation)
-[![Data License](https://img.shields.io/badge/Data-CC_BY_4.0-2f9e44)](https://creativecommons.org/licenses/by/4.0/)
-[![Code License](https://img.shields.io/badge/Code-MIT-555555)](LICENSE)
 
 *Under peer review · Author and affiliation details will be updated upon acceptance.*
 
@@ -36,7 +34,7 @@ All aerial models and ground trajectories share one local Cartesian metric frame
 
 ## Data Access and Release Tiers
 
-Upon acceptance, all four tiers, including both reference trajectory variants (`REF-full` and `REF-indep`), will be openly released through the companion project website indexed from this repository. Until then, editors and reviewers can request access via the manuscript submission system or [GitHub Issues](https://github.com/HarborC/sky-to-street/issues).
+The dataset is organized in four incremental tiers, so that the benchmark can be run without downloading the full archive. All four tiers, including both reference trajectory variants (`REF-full` and `REF-indep`), are available through the [Sky-to-Street data request page](https://gpcv.whu.edu.cn/data/Sky-to-Street.html). Dataset documentation, file schemas, calibration files and evaluation tools are publicly available in this repository.
 
 | Tier | Size | Contents |
 | :--- | :---: | :--- |
@@ -133,8 +131,3 @@ Estimates in M0 are evaluated against `REF-indep`, estimates in the older maps a
   note   = {Under review}
 }
 ```
-
-## License
-
-- **Dataset and documentation (`docs/`):** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- **Evaluation tools, ROS bag writer and project page:** [MIT License](LICENSE)
