@@ -117,7 +117,7 @@
       meta.epochs.map(e => `<tr><td>${e.label}${e.map ? `<span class="mapbadge">${e.map}</span>` : ''}</td><td>${e.season}</td>` +
         `<td><span class="cov"><i><b style="width:${e.coverage}%"></b></i>${e.coverage}%</span></td></tr>`).join('') + '</tbody>';
     $('#parts').innerHTML = meta.release.parts.map(p => `<div class="part"><header><h3>${p.name}</h3><span class="size">${p.size}</span></header><p>${p.desc}</p>` +
-      `<div class="dl"><a class="btn" aria-disabled="true" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Coming soon</a></div></div>`).join('');
+      `<div class="dl"><a class="btn" href="https://gpcv.whu.edu.cn/data/Sky-to-Street.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Request access</a></div></div>`).join('');
     // benchmark: one demo and one table per task
     const panel = $('#taskpanel');
     const showTask = id => {
