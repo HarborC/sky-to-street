@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sky-to-Street · A Multi-Epoch UAV Photogrammetry and Ground-Robot Dataset for Localization and Map Updating</title>
-<meta name="description" content="Five UAV photogrammetric surveys of one campus (2021-2024) and 8.7 km of multi-session raw ground-robot streams (LiDAR, camera, IMU, GNSS/INS) in one local metric frame, with a four-task bidirectional benchmark.">
+<meta name="description" content="Five UAV photogrammetric surveys of one campus (2021–2024) and 8.7 km of multi-session raw ground-robot streams (LiDAR, camera, IMU, GNSS/INS) in one local metric frame, with a four-task bidirectional benchmark.">
 <meta property="og:title" content="Sky-to-Street">
 <meta property="og:description" content="A multi-epoch UAV photogrammetry and ground-robot dataset for localization and map updating.">
 <meta property="og:type" content="website">
@@ -64,9 +64,9 @@
 <section aria-label="The dataset in figures">
   <div class="wrap">
     <div class="numbers">
-      <div><div class="v">8.7<small>km</small></div><div class="k">Eight ground-robot runs (7.5 km full-sensor + 1.2 km Mar 2024 LiDAR) across two epochs</div></div>
+      <div><div class="v">8.7<small>km</small></div><div class="k">Eight ground-robot runs in two epochs: 7.5 km with all sensors and 1.2 km LiDAR-only in March 2024</div></div>
       <div><div class="v">5</div><div class="k">Same-platform UAV surveys (12,131 images), April 2021 to December 2024</div></div>
-      <div><div class="v">0.1–0.2<small>m</small></div><div class="k">Reference pose accuracy near RTK or aerial constraints, checked against 86 GCPs &amp; 8.7M-pt TLS</div></div>
+      <div><div class="v">0.1–0.2<small>m</small></div><div class="k">Reference pose accuracy near RTK or aerial constraints, checked against surveyed check points and a terrestrial laser scan</div></div>
     </div>
   </div>
 </section>
@@ -76,7 +76,7 @@
   <div class="wrap">
     <div class="head">
       <h2>One campus, five UAV surveys, eight robot runs</h2>
-      <p>A ground robot drove eight runs (8.7 km total) through a 0.8 km² university campus (77% under tree canopy). A DJI M300 RTK + Zenmuse P1 surveyed the same campus five times between 2021 and 2024. All aerial models and ground trajectories share one local metric frame independently checked against 86 surveyed GCPs and an 8.7M-point campus terrestrial laser scan.</p>
+      <p>A ground robot drove eight runs (8.7 km in total) through a 0.8 km² university campus, with 77% of the route under tree canopy. A DJI M300 RTK with a Zenmuse P1 camera surveyed the same campus five times between 2021 and 2024. All aerial models and ground trajectories share one local metric frame, checked independently against surveyed check points (in height) and a 93-station terrestrial laser scan of the campus (in 3D).</p>
     </div>
 
     <div class="datagrid">
@@ -102,14 +102,14 @@
           <ul class="facts">
             <li><b>LiDAR</b>Livox Horizon, 10 Hz (81.7° × 25.1° FOV), built-in 200 Hz BMI088 IMU</li>
             <li><b>Camera</b>Hikvision 2592 × 1944 px (39° × 30° FOV), 10 Hz, hardware PPS-synced</li>
-            <li><b>GNSS/INS</b>Bynav X1-6H dual-antenna network RTK (26-65% fixed along routes)</li>
-            <li><b>Runs</b>Six in Nov-Dec 2024 (7.5 km), two LiDAR-only in Mar 2024 (1.2 km)</li>
+            <li><b>GNSS/INS</b>Bynav X1-6H, dual antenna, network RTK (fixed 26–65% of the time)</li>
+            <li><b>Runs</b>Six in Nov–Dec 2024 (7.5 km), two LiDAR-only in Mar 2024 (1.2 km)</li>
           </ul>
         </div>
         <div class="card">
           <h3>UAV surveys</h3>
           <div class="tbl flat"><table id="epochTable" aria-label="UAV surveys"></table></div>
-          <p class="small-note">All five epochs (12,131 oriented images) were flown with the same DJI M300 RTK and Zenmuse P1 camera and rigidly co-registered into one local metric frame. Standard (1280 px: M0, M1, M2, M2g) and high-resolution (2560 px: M0+, M1+) dense clouds and textured meshes are released.</p>
+          <p class="small-note">All five epochs (12,131 oriented images) were flown with the same DJI M300 RTK and Zenmuse P1 camera and are rigidly co-registered in one local metric frame. The benchmark maps are dense clouds of M0, M1 and M2 at 1280 px and of M2g at 640 px. M0+ and M1+ add dense clouds and textured meshes at 2560 px.</p>
         </div>
       </div>
     </div>
@@ -121,13 +121,13 @@
 <section class="block" id="benchmark">
   <div class="wrap">
     <div class="head">
-      <h2>Four bidirectional tasks across fresh and aged UAV maps</h2>
-      <p>Tasks 1-3 evaluate sky-to-street LiDAR localization and tracking, camera localization, and aerial-ground image matching across map age, season, and MVS resolution. Task 4 evaluates street-to-sky map completion and visibility-consistent updating.</p>
+      <h2>Four tasks in both directions, on recent and older UAV maps</h2>
+      <p>From sky to street, Tasks 1–3 measure how well UAV maps support LiDAR localization and tracking, camera localization and aerial–ground image matching across map age, season and reconstruction resolution. From street to sky, Task 4 measures how well ground-robot LiDAR completes and updates older aerial maps.</p>
     </div>
     <div class="tasks" id="tasks" role="tablist" aria-label="Benchmark tasks">
       <button class="task on" role="tab" data-t="t1"><span class="n">Task 1</span><h3>LiDAR localization</h3><p>Relocalization, Shapley attribution &amp; GNSS-denied tracking</p></button>
       <button class="task" role="tab" data-t="t2"><span class="n">Task 2</span><h3>Camera localization</h3><p>6-DoF pose via direct matching, textured meshes &amp; 3DGS</p></button>
-      <button class="task" role="tab" data-t="t3"><span class="n">Task 3</span><h3>Image matching</h3><p>Aerial-ground correspondences &amp; relative pose AUC</p></button>
+      <button class="task" role="tab" data-t="t3"><span class="n">Task 3</span><h3>Image matching</h3><p>Aerial–ground correspondences &amp; relative pose AUC</p></button>
       <button class="task" role="tab" data-t="t4"><span class="n">Task 4</span><h3>Map completion</h3><p>Ground LiDAR completion &amp; visibility-consistent updating</p></button>
     </div>
     <div class="taskpanel" id="taskpanel" role="tabpanel"></div>
@@ -139,7 +139,7 @@
   <div class="wrap">
     <div class="head">
       <h2>Four modular tiers, starting from 7.1 GB</h2>
-      <p>Start with the lightweight 7.1 GB core benchmark or download the full ~404 GB archive in modular tiers. Upon acceptance, all tiers, dual reference trajectories, and evaluation scripts will be publicly released on this project website. Data under CC BY 4.0, standalone code under MIT.</p>
+      <p>Start with the 7.1 GB core benchmark, or download the full archive of about 404 GB in four tiers. Documentation, file schemas, calibration files and evaluation tools are in the GitHub repository. Upon acceptance, all four tiers, including both reference trajectories (REF-full and REF-indep), will be released on this website. Data under CC BY 4.0, standalone code under MIT.</p>
     </div>
     <div class="parts" id="parts"></div>
     <details class="more" id="tools"><summary>Repository structure, schemas &amp; evaluation commands</summary>
