@@ -70,7 +70,7 @@ Sky-to-Street/
 │   └── dense/, dense_full/            # dense clouds in 100 m tiles (M0, M1, M2; M2g: dense_gsd16/)
 ├── benchmark/
 │   ├── task1/                         # LiDAR queries (379 of Seq00-05, 69 of Seq06-07), priors, 1890 tracking keyframes
-│   ├── task2/                         # 379 camera queries, priors, aerial candidates
+│   ├── task2/                         # 379 camera queries, priors, aerial candidates, dev/held-out split
 │   ├── task3/                         # query-aerial image pairs (M0 1137, M1 1137, M2 920)
 │   ├── task4/                         # Seq03 reference points, ground LiDAR of the other runs
 │   ├── change/                        # scene-change grids M1 and M2 against M0
